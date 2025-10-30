@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    /* === Output === */
+    "outDir": "./dist",                  // Build output
+    "rootDir": "./src",                  // Keep build paths clean
+    "sourceMap": true,                   // Debugging in Node/Chrome DevTools
+
+    /* === Language & Module === */
+    "target": "ES2022",                  // Node 18+ baseline
+    "lib": ["ES2022"],                  // Node.js APIs
+    "module": "CommonJS",                // Use "ESNext" if running Node ESM
+    "moduleResolution": "node",
+    "resolveJsonModule": true,           // Import JSON configs safely
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+
+    /* === Type Safety === */
+    "strict": true,                      // All strict checks
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,                // Faster builds, safe for apps
+    "noImplicitReturns": true,           // All code paths must return
+    "noFallthroughCasesInSwitch": true,  // Prevent subtle bugs
+    "noUnusedLocals": true,              // Catch dead code
+    "noUnusedParameters": true,          // Catch unused args
+    "noImplicitOverride": true,          // Enforce `override` keyword
+    "exactOptionalPropertyTypes": true,  // More accurate optionals
+
+    /* === Imports & Exports === */
+    "isolatedModules": true,             // Ensures each file is self-contained
+    "allowJs": false,                    // Keep project TS-only
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "coverage", "**/*.test.ts"]
+}

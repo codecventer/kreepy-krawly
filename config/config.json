@@ -1,0 +1,22 @@
+[
+  {
+    "baseUrl": "https://example-blog.com",
+    "url": "https://example-blog.com/authors/page/",
+    "selectors": [
+      {
+        "element": ".author-card .author-name",
+        "tag": "text"
+      },
+      {
+        "element": ".author-card .author-bio",
+        "tag": "text"
+      }
+    ],
+    "startPage": "1",
+    "endPage": "10",
+    "alphabet": false,
+    "startLetter": "",
+    "endLetter": "",
+    "crawl": false
+  }
+]

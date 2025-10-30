@@ -1,0 +1,72 @@
+{
+  "name": "@codecventer/kreepykrawly",
+  "version": "1.0.0",
+  "description": "TypeScript web scraper using Puppeteer and Cheerio to extract data from web pages",
+  "main": "dist/scraper.js",
+  "bin": {
+    "kreepykrawly": "./dist/scraper.js",
+    "kreepykrawly-search": "./dist/search.js"
+  },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "scripts": {
+    "prebuild": "npm run clean",
+    "build": "tsc",
+    "postbuild": "chmod +x dist/scraper.js && chmod +x dist/search.js",
+    "dev": "npm run preflight && node dist/scraper.js",
+    "start": "node dist/scraper.js",
+    "search": "npm run preflight && node dist/search.js",
+    "duplicates": "npm run preflight && node -e \"require('./dist/duplicate.js').reportDuplicates()\"",
+    "clean": "rimraf dist",
+    "watch": "tsc --watch",
+    "lint": "tsc --noEmit",
+    "lint:fix": "tsc --noEmit --pretty",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "preflight": "npm run clean && npm run build && npm run lint && npm run typecheck",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "web-scraper",
+    "puppeteer",
+    "cheerio",
+    "typescript",
+    "data-extraction",
+    "automation",
+    "crawler"
+  ],
+  "author": {
+    "name": "Christiaan Venter",
+    "url": "https://github.com/codecventer"
+  },
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codecventer/KreepyKrawly.git"
+  },
+  "bugs": {
+    "url": "https://github.com/codecventer/KreepyKrawly/issues"
+  },
+  "homepage": "https://github.com/codecventer/KreepyKrawly#readme",
+  "devDependencies": {
+    "@types/cheerio": "^1.0.0",
+    "@types/node": "^24.4.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "cheerio": "^1.1.2",
+    "dotenv": "^17.2.2",
+    "exceljs": "^4.4.0",
+    "puppeteer": "^24.20.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  }
+}
